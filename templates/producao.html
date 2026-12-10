@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Produção{% endblock %}
+{% block conteudo %}
+<section class="painel">
+  <h2>Banco operacional</h2>
+  <p>Tabelas do dia a dia da floricultura. O total do pedido sai dos itens, pedido faturado não é excluído e a cidade do cliente fica versionada.</p>
+</section>
+<div class="grade">
+  {% for cartao in cartoes %}
+    <a class="cartao" href="{{ url_for('crud_lista', tabela=cartao.nome) }}">
+      <strong>{{ cartao.rotulo }}</strong>
+      <span>{{ cartao.total }} registros</span>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}
